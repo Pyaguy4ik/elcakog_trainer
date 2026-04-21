@@ -196,21 +196,5 @@ docker compose down -v        # удаление контейнеров и то�
 ```
 
 ### Структура проекта
+<img width="489" height="434" alt="image" src="https://github.com/user-attachments/assets/4bb1ec2d-4de7-4bee-936b-8f6440790dda" />
 
-.
-├── backend/                   # Бэкенд на Flask
-│   ├── app.py                 # Основной файл приложения
-│   ├── requirements.txt       # Python-зависимости
-│   ├── Dockerfile             # Сборка образа бэкенда
-│   ├── import_words.py        # Скрипт импорта JSON в MongoDB
-│   └── .env                   # Переменные окружения (не коммитится)
-├── frontend/                  # Статические файлы фронтенда
-│   ├── index.html
-│   ├── words.html
-│   └── game.html
-├── nginx/                     # Конфигурация Nginx
-│   ├── nginx.conf
-│   └── Dockerfile
-├── mongo/
-│   └── init-mongo.js          # Инициализация коллекций и индексов MongoDB
-└── docker-compose.yml         # Описание сервисов Docker Compose
