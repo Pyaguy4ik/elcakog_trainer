@@ -1,0 +1,52 @@
+# version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: chinese_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+   #  environment:
+   #   MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-admin}
+   #   MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-secret}
+    networks:
+      - chinese_network
+
+  backend:
+    build: ./backend
+    container_name: chinese_backend
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/
+      MONGO_DB: chinese_trainer
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key}
+    depends_on:
+      - mongo
+    networks:
+      - chinese_network
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    container_name: chinese_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - chinese_network
+
+volumes:
+  mongo_data:
+
+networks:
+  chinese_network:
+    driver: bridge

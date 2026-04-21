@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Китайский тренажер - Главная</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Шапка */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4cd964 0%, #5dff7b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .user-name {
+            font-weight: 600;
+        }
+        /* Основной контент */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        /* Особенности */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        /* Статистика */
+        .stats-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .stats-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2em;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #4cd964;
+        }
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        /* Призыв к действию */
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .cta-button {
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border-radius: 15px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cta-button.primary {
+            background: linear-gradient(135deg, #4cd964 0%, #5dff7b 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(76, 217, 100, 0.3);
+        }
+        .cta-button.primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(76, 217, 100, 0.4);
+        }
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        /* Формы авторизации */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .auth-modal.active {
+            display: flex;
+        }
+        .auth-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            color: #333;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-header h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .form-error {
+            color: #ff6b6b;
+            margin-top: 5px;
+            font-size: 0.9em;
+            display: none;
+        }
+        .form-error.show {
+            display: block;
+        }
+        .form-actions {
+            margin-top: 30px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #666;
+        }
+        .modal-close:hover {
+            color: #333;
+        }
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        .switch-form a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .cta-button {
+                width: 100%;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo">
+                <span>🇨🇳</span>
+                <span>Китайский Тренажер</span>
+            </div>
+            <div class="auth-buttons" id="auth-buttons">
+                <!-- Будет заполнено JavaScript -->
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main>
+            <section class="hero">
+                <h1>Изучайте китайский<br>с удовольствием</h1>
+                <p>
+                    Персонализированный тренажер для изучения китайских слов.<br>
+                    Добавляйте свои слова, отслеживайте прогресс и совершенствуйте навыки.
+                </p>
+                <div class="cta-buttons">
+                    <a href="game.html" class="cta-button primary">🎮 Начать тренировку</a>
+                    <a href="words.html" class="cta-button secondary">📚 Открыть словарь</a>
+                </div>
+            </section>
+
+            <!-- Особенности -->
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Персонализация</h3>
+                    <p>Создавайте собственный словарь, добавляйте слова и отслеживайте свой прогресс</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>3 Режима тренировки</h3>
+                    <p>Письмо, сопоставление и выбор варианта. Учитесь разнообразно и эффективно</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Статистика</h3>
+                    <p>Отслеживайте свой прогресс, количество изученных слов и правильных ответов</p>
+                </div>
+            </section>
+
+            <!-- Статистика (только для авторизованных) -->
+            <div class="stats-section" id="stats-section" style="display: none;">
+                <h2>Ваша статистика</h2>
+                <div class="stats-grid" id="stats-grid">
+                    <!-- Будет заполнено JavaScript -->
+                </div>
+            </div>
+
+            <!-- Призыв к действию -->
+            <section class="cta-section">
+                <h2 style="font-size: 2.5em; margin-bottom: 20px;">Начните прямо сейчас!</h2>
+                <p style="font-size: 1.2em; margin-bottom: 40px; opacity: 0.9;">
+                    Присоединяйтесь к тысячам пользователей, изучающих китайский язык<br>
+                    с нашим интерактивным тренажером
+                </p>
+                <div class="cta-buttons">
+                    <button class="cta-button primary" onclick="showAuthModal('register')">
+                        📝 Зарегистрироваться
+                    </button>
+                    <button class="cta-button secondary" onclick="showAuthModal('login')">
+                        🔑 Войти в аккаунт
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно авторизации -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-content">
+            <button class="modal-close" onclick="closeAuthModal()">×</button>
+            
+            <!-- Форма регистрации -->
+            <div id="register-form" style="display: none;">
+                <div class="auth-header">
+                    <h2>Регистрация</h2>
+                    <p>Создайте новый аккаунт</p>
+                </div>
+                <form id="registerForm" onsubmit="registerUser(event)">
+                    <div class="form-group">
+                        <label class="form-label">Имя пользователя</label>
+                        <input type="text" class="form-input" id="register-username" 
+                               placeholder="Введите имя пользователя" required>
+                        <div class="form-error" id="username-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email (необязательно)</label>
+                        <input type="email" class="form-input" id="register-email" 
+                               placeholder="Введите email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-input" id="register-password" 
+                               placeholder="Введите пароль" required>
+                        <div class="form-error" id="password-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Подтвердите пароль</label>
+                        <input type="password" class="form-input" id="register-confirm" 
+                               placeholder="Повторите пароль" required>
+                        <div class="form-error" id="confirm-error"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                            📝 Зарегистрироваться
+                        </button>
+                    </div>
+                </form>
+                <div class="switch-form">
+                    Уже есть аккаунт? <a onclick="showLoginForm()">Войти</a>
+                </div>
+            </div>
+            
+            <!-- Форма входа -->
+            <div id="login-form" style="display: none;">
+                <div class="auth-header">
+                    <h2>Вход в аккаунт</h2>
+                    <p>Введите свои данные для входа</p>
+                </div>
+                <form id="loginForm" onsubmit="loginUser(event)">
+                    <div class="form-group">
+                        <label class="form-label">Имя пользователя</label>
+                        <input type="text" class="form-input" id="login-username" 
+                               placeholder="Введите имя пользователя" required>
+                        <div class="form-error" id="login-username-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-input" id="login-password" 
+                               placeholder="Введите пароль" required>
+                        <div class="form-error" id="login-password-error"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                            🔑 Войти
+                        </button>
+                    </div>
+                </form>
+                <div class="switch-form">
+                    Нет аккаунта? <a onclick="showRegisterForm()">Зарегистрироваться</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Текущий пользователь
+        let currentUser = null;
+        
+        // Проверяем авторизацию при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+        
+        // Проверить авторизацию
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/check', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    currentUser = data.user;
+                    updateUIForLoggedInUser();
+                    loadStats();
+                } else {
+                    updateUIForGuest();
+                }
+            } catch (error) {
+                console.error('Ошибка проверки авторизации:', error);
+                updateUIForGuest();
+            }
+        }
+        
+        // Загрузить статистику
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/auth/stats', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayStats(data.stats);
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки статистики:', error);
+            }
+        }
+        
+        // Показать статистику
+        function displayStats(stats) {
+            const statsSection = document.getElementById('stats-section');
+            const statsGrid = document.getElementById('stats-grid');
+            
+            if (stats && Object.keys(stats).length > 0) {
+                statsSection.style.display = 'block';
+                // Адаптировано под поля нового бэкенда: total_answers, correct_answers, words_added, games_played
+                const accuracy = stats.total_answers > 0 
+                    ? Math.round((stats.correct_answers / stats.total_answers) * 100) 
+                    : 0;
+                    
+                statsGrid.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-value">${stats.words_added || 0}</div>
+                        <div class="stat-label">Добавлено слов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${stats.games_played || 0}</div>
+                        <div class="stat-label">Сыграно игр</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${stats.correct_answers || 0}</div>
+                        <div class="stat-label">Правильных ответов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${accuracy}%</div>
+                        <div class="stat-label">Точность</div>
+                    </div>
+                `;
+            } else {
+                // Если статистика пустая, показываем нули
+                statsSection.style.display = 'block';
+                statsGrid.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Добавлено слов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Сыграно игр</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Правильных ответов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0%</div>
+                        <div class="stat-label">Точность</div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Обновить UI для авторизованного пользователя
+        function updateUIForLoggedInUser() {
+            const authButtons = document.getElementById('auth-buttons');
+            
+            // Первая буква имени для аватара
+            const firstLetter = currentUser.username.charAt(0).toUpperCase();
+            
+            authButtons.innerHTML = `
+                <div class="user-info">
+                    <div class="user-avatar">${firstLetter}</div>
+                    <div>
+                        <div class="user-name">${escapeHtml(currentUser.username)}</div>
+                        <div style="font-size: 0.8em; opacity: 0.7;">Статистика доступна ниже</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="logout()">
+                    👋 Выйти
+                </button>
+            `;
+            
+            // Обновляем призывы к действию
+            document.querySelector('.cta-buttons').innerHTML = `
+                <a href="game.html" class="cta-button primary">🎮 Продолжить тренировку</a>
+                <a href="words.html" class="cta-button secondary">📚 Управление словарем</a>
+            `;
+        }
+        
+        // Обновить UI для гостя
+        function updateUIForGuest() {
+            const authButtons = document.getElementById('auth-buttons');
+            authButtons.innerHTML = `
+                <button class="btn btn-secondary" onclick="showAuthModal('login')">
+                    🔑 Войти
+                </button>
+                <button class="btn btn-primary" onclick="showAuthModal('register')">
+                    📝 Регистрация
+                </button>
+            `;
+            
+            // Скрываем статистику
+            document.getElementById('stats-section').style.display = 'none';
+        }
+        
+        // Показать модальное окно авторизации
+        function showAuthModal(formType) {
+            document.getElementById('auth-modal').classList.add('active');
+            if (formType === 'register') {
+                showRegisterForm();
+            } else {
+                showLoginForm();
+            }
+        }
+        
+        // Закрыть модальное окно
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+            clearFormErrors();
+        }
+        
+        // Показать форму регистрации
+        function showRegisterForm() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        }
+        
+        // Показать форму входа
+        function showLoginForm() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+        
+        // Очистить ошибки форм
+        function clearFormErrors() {
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.textContent = '';
+                error.classList.remove('show');
+            });
+        }
+        
+        // Показать ошибку формы
+        function showFormError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+        
+        // Зарегистрировать пользователя
+        async function registerUser(event) {
+            event.preventDefault();
+            clearFormErrors();
+            
+            const username = document.getElementById('register-username').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+            
+            // Валидация
+            if (username.length < 3) {
+                showFormError('username-error', 'Имя пользователя должно быть не менее 3 символов');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showFormError('password-error', 'Пароль должен быть не менее 6 символов');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showFormError('confirm-error', 'Пароли не совпадают');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('🎉 Регистрация успешна!');
+                    currentUser = data.user;
+                    closeAuthModal();
+                    updateUIForLoggedInUser();
+                    loadStats();
+                } else {
+                    showFormError('username-error', data.error || 'Ошибка регистрации');
+                }
+            } catch (error) {
+                console.error('Ошибка регистрации:', error);
+                showFormError('username-error', 'Ошибка подключения к серверу');
+            }
+        }
+        
+        // Войти пользователя
+        async function loginUser(event) {
+            event.preventDefault();
+            clearFormErrors();
+            
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('✅ Вход выполнен успешно!');
+                    currentUser = data.user;
+                    closeAuthModal();
+                    updateUIForLoggedInUser();
+                    loadStats();
+                } else {
+                    showFormError('login-password-error', data.error || 'Ошибка входа');
+                }
+            } catch (error) {
+                console.error('Ошибка входа:', error);
+                showFormError('login-password-error', 'Ошибка подключения к серверу');
+            }
+        }
+        
+        // Выйти из аккаунта
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                
+                currentUser = null;
+                updateUIForGuest();
+                alert('👋 Вы вышли из аккаунта');
+            } catch (error) {
+                console.error('Ошибка выхода:', error);
+            }
+        }
+        
+        // Экранирование HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Закрыть модальное окно при клике на фон
+        document.getElementById('auth-modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeAuthModal();
+            }
+        });
+    </script>
+</body>
+</html>
